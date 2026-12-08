@@ -1,0 +1,41 @@
+name: Build Fooocus Desktop for Windows
+
+on:
+  push:
+    branches:
+      - fooocus-desktop-exe
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: fooocus-desktop/package.json
+
+      - name: Install Electron build tools
+        working-directory: fooocus-desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build installer and portable EXE
+        working-directory: fooocus-desktop
+        run: npm run build:win
+
+      - name: Upload Windows EXE files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fooocus-Desktop-Windows-EXE
+          path: fooocus-desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30

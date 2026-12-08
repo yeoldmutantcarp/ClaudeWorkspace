@@ -8,13 +8,11 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build:win": "node generate-icon.cjs && electron-builder --win --x64"
+    "build:win": "electron-builder --win --x64"
   },
   "devDependencies": {
     "electron": "45.6.1",
-    "electron-builder": "26.18.1",
-    "png-to-ico": "2.0.1",
-    "sharp": "0.34.5"
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "com.fooocus.desktop",

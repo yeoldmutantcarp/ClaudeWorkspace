@@ -21,8 +21,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: fooocus-desktop/package.json
+
+      - name: Generate branded Windows and app icons
+        shell: powershell
+        working-directory: fooocus-desktop
+        run: .\scripts\Generate-AppIcon.ps1
 
       - name: Install Electron build tools
         working-directory: fooocus-desktop

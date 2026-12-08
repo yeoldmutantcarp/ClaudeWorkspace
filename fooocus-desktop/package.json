@@ -1,0 +1,54 @@
+{
+  "name": "fooocus-desktop",
+  "version": "1.0.0",
+  "description": "Electron desktop wrapper for an existing local Fooocus installation with AMD DirectML.",
+  "main": "main.js",
+  "author": "Fooocus Desktop",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node generate-icon.cjs && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1",
+    "png-to-ico": "2.0.1",
+    "sharp": "0.34.5"
+  },
+  "build": {
+    "appId": "com.fooocus.desktop",
+    "productName": "Fooocus Desktop",
+    "asar": true,
+    "directories": { "output": "dist", "buildResources": "assets" },
+    "extraResources": [
+      { "from": "assets/fooocus.ico", "to": "fooocus.ico" },
+      { "from": "assets/fooocus-icon.png", "to": "fooocus-icon.png" }
+    ],
+    "files": [
+      "main.js", "preload.js", "ui/**/*",
+      "assets/fooocus.ico", "assets/fooocus-icon.png", "package.json"
+    ],
+    "win": {
+      "icon": "assets/fooocus.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fooocus Desktop",
+      "installerIcon": "assets/fooocus.ico",
+      "uninstallerIcon": "assets/fooocus.ico",
+      "installerHeaderIcon": "assets/fooocus.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Fooocus-Desktop-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Fooocus-Desktop-Portable-${version}.${ext}" }
+  }
+}

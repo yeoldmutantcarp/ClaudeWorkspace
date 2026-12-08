@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c1b">
+  <title>Fooocus Desktop</title>
+  <link rel="icon" href="../assets/fooocus-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/fooocus-icon.png" alt="" class="brand-icon">
+      <div><div class="brand-name">FOOOCUS <span>DESKTOP</span></div><div class="brand-caption">LOCAL AI IMAGE STUDIO</div></div>
+    </div>
+    <div class="local-pill"><span></span> LOCAL ENGINE</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE WORKSPACE</div>
+      <h1>Make images.<br><span>Make them yours.</span></h1>
+      <p class="intro-copy">A desktop home for Fooocus. Launch your local image generation engine, edit images, and create without per-image API credits.</p>
+      <div class="features">
+        <div><b>✦</b> Image-to-image</div>
+        <div><b>◈</b> Inpainting &amp; outpainting</div>
+        <div><b>⌁</b> AMD DirectML mode</div>
+      </div>
+      <div class="note"><span class="note-dot"></span><div><strong>Runs on your computer</strong><small>Your existing Fooocus installation and AI models stay on your PC.</small></div></div>
+    </section>
+
+    <section class="launch-card">
+      <div class="card-head"><div><div class="kicker">START YOUR ENGINE</div><h2>Fooocus Control</h2></div><img src="../assets/fooocus-icon.png" alt="" class="card-icon"></div>
+      <label class="field-label">FOOOCUS INSTALLATION FOLDER</label>
+      <div class="folder-row"><div class="folder-symbol">▣</div><div id="folder-path" class="folder-path">Looking for Fooocus…</div><button id="browse-btn" class="secondary-btn">Browse</button></div>
+      <p class="field-help">Choose the folder that contains <code>python_embeded</code> and <code>Fooocus</code>.</p>
+      <button id="launch-btn" class="launch-btn"><span class="launch-symbol">✦</span><span id="launch-label">Launch Fooocus</span><span class="launch-arrow">↗</span></button>
+      <div class="status-line" id="status-line"><span class="status-dot"></span><span id="status-text">Ready to start your local engine.</span></div>
+      <div class="log-wrap" id="log-wrap" hidden>
+        <div class="log-head"><span>STARTUP LOG</span><button id="copy-log">Copy log</button></div>
+        <pre id="log-output"></pre>
+      </div>
+      <div class="card-foot"><button id="open-folder" class="text-button">Open Fooocus folder</button><button id="stop-btn" class="text-button danger">Stop engine</button></div>
+    </section>
+  </main>
+  <footer><span>FOOOCUS DESKTOP · UNOFFICIAL LOCAL LAUNCHER</span><span>AMD DIRECTML READY</span></footer>
+  <script src="renderer.js"></script>
+</body>
+</html>
